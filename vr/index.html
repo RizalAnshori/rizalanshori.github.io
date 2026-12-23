@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rizal Al Anshori VR and games</title>
+<meta name="description" content="VR training and game portfolio of Mochammad Rizal Al Anshori, a Unity, Godot and XR software engineer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffe45c,#241040);--ink:light-dark(#24113d,#fff3c2);--bg:light-dark(#ffffff,#170a29);--soft:light-dark(#5a4a70,#cdbfe0);--line:light-dark(#d9d0e4,#46305f);--bar:light-dark(#6b3599,#a56be0);--btn:light-dark(#24113d,#ffe45c);--btnt:light-dark(#ffffff,#24113d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin-bottom:28px;text-wrap:balance}
+h3{font-weight:700;font-size:21px;line-height:1.2}
+p{max-width:65ch}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #f1655a;outline-offset:3px}
+.sun{background:var(--sun)}
+.hero{padding-block:clamp(24px,3vw,44px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;align-items:center}
+.hero p{margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn,button{font:500 16px Rubik,system-ui,sans-serif;min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--btn);background:var(--btn);color:var(--btnt);text-decoration:none;cursor:pointer}
+.ghost,button[aria-pressed=false],#reset{background:transparent;color:var(--ink);border-color:var(--ink)}
+#scene{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.part{cursor:grab;touch-action:none}.part:active{cursor:grabbing}.part:focus{outline:none}.part:focus-visible .foot{stroke:#f1655a;stroke-width:6}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button{font-size:15px;padding:8px 14px;min-height:44px}
+.demo p{font-size:15px;margin-top:10px}
+#say{font-weight:500;min-height:3.1em}
+.vr{background:#43206b;color:#fff}
+.vr .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 64px}
+.vr h2{margin-bottom:16px}
+.big{font-weight:800;font-size:clamp(44px,6vw,72px);line-height:1;color:#ffe45c}
+.try{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;font-size:15px}
+.dots{display:flex;gap:5px}.dots i{flex:1;max-width:34px;height:26px;border-radius:6px;background:#f1655a}.dots i.y{background:#2fc4bd}.dots i.m{background:transparent;border:2px solid #2fc4bd}
+.vr ul{list-style:none;padding:0;margin:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;border-top:2px solid #7650a0;padding-top:28px}
+.vr li p{margin-top:8px;font-size:16px;color:#eadff7}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.apps svg{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:16px}
+.apps p{margin:8px 0;font-size:16px}
+.tasks{list-style:none;margin:14px 0;padding:0;font-weight:500}.tasks li{padding:9px 0;border-top:1px solid var(--line)}.tasks li:last-child{border-bottom:1px solid var(--line)}
+.meta{color:var(--soft);font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row b{display:block;font-weight:700}
+.track{height:24px;position:relative}
+.track i{position:absolute;inset-block:0;border-radius:6px;background:var(--bar)}.track i.now{background:#f1655a}
+.yrs{position:relative;height:22px;font-size:14px;color:var(--soft)}
+.yrs span{position:absolute}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:32px 40px}
+.two p{margin-top:10px}
+.early{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .in,.vr .in,.vr ul,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.apps,.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="band sun hero"><div class="in">
+<div>
+<h1>Mochammad Rizal Al Anshori builds VR training and games</h1>
+<p>Software engineer working in Unity, Godot and C#. Based in East Java, Indonesia, and open to remote roles and relocation.</p>
+<div class="acts"><a class="btn" href="https://www.linkedin.com/in/rizalanshori/">Contact on LinkedIn</a><a class="btn ghost" href="#apps">See published games</a></div>
+</div>
+<div class="demo">
+<svg id="scene" viewBox="0 0 600 530" role="group" aria-label="Three loose parts and a platform with three matching sockets"></svg>
+<div class="ctl"><button id="on" aria-pressed="true">Preview on grab</button><button id="off" aria-pressed="false">Preview only when close</button><button id="reset">Reset</button></div>
+<p id="say" aria-live="polite">Drag a part. Its socket lights up the moment you pick it up.</p>
+</div>
+</div></header>
+
+<main>
+<section class="band vr"><div class="in">
+<div><h2>Trainees find the right socket in 1–3 tries, down from about 10</h2>
+<p>At Kanda, a Danish VR training company, objects used to show where they fit only after the user moved them into a specific collider. I improved the preview so possible positions appear as soon as an object is grabbed. The demo above is a simplified recreation made for this page.</p></div>
+<div><div class="big">10 → 1–3</div><p>Approximate attempts needed during the relevant training interaction</p>
+<div class="try"><span>Before</span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="try"><span>After</span><span class="dots"><i class="y"></i><i class="m"></i><i class="m"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i><i style="visibility:hidden"></i></span></div></div>
+<ul>
+<li><h3>Two-click interactables</h3><p>A Unity editor tool that creates interactable objects, reducing repetitive manual setup to as few as two clicks per item.</p></li>
+<li><h3>Core product features</h3><p>Contributions to inventory, video playback, interaction systems and project validation tools.</p></li>
+<li><h3>Profiling and fixes</h3><p>Bug investigation, profiling and fixes across client projects and in-house products.</p></li>
+</ul></div></section>
+
+<section class="band"><div class="in"><h2>Custom training simulations for enterprise clients</h2><div class="apps">
+<article><svg viewBox="0 0 480 260" role="img" aria-label="A job instruction checklist beside a VR headset"><rect width="480" height="260" fill="#c77bff"/><ellipse cx="335" cy="206" rx="105" ry="16" fill="#8b3fc7"/><g transform="rotate(-5 135 135)"><rect x="66" y="36" width="140" height="196" rx="10" fill="#24113d"/><rect x="78" y="52" width="116" height="168" fill="#fff"/><rect x="108" y="26" width="56" height="24" rx="6" fill="#f1655a"/><g fill="#2fc4bd"><rect x="90" y="70" width="20" height="20" rx="4"/><rect x="90" y="104" width="20" height="20" rx="4"/><rect x="90" y="138" width="20" height="20" rx="4"/></g><rect x="91" y="173" width="18" height="18" rx="4" fill="none" stroke="#24113d" stroke-width="2"/><path d="M95 80l4 5 8-10M95 114l4 5 8-10M95 148l4 5 8-10" fill="none" stroke="#fff" stroke-width="3"/><path d="M120 80h60M120 114h48M120 148h60M120 182h40" stroke="#b9b2c6" stroke-width="7" stroke-linecap="round"/></g><path d="M262 120q0-62 73-62t73 62" fill="none" stroke="#24113d" stroke-width="16"/><rect x="250" y="104" width="170" height="92" rx="34" fill="#fff"/><path d="M250 156h170v6q0 34-34 34H284q-34 0-34-34z" fill="#d8d2e2"/><rect x="270" y="120" width="130" height="50" rx="22" fill="#24113d"/><path d="M290 130h40l-22 30h-14q-14-4-14-16 0-10 10-14z" fill="#6b3599"/></svg><h3>Built from the client's Job Instruction</h3><p>At Kanda I work on simulations developed from each client's own Job Instruction, so the exercise follows the procedure their staff use at work.</p><p class="meta">Unity and Godot, VR. Client names withheld</p></article>
+<article><svg viewBox="0 0 480 260" role="img" aria-label="Cutaway of a wind turbine nacelle above green hills"><rect width="480" height="260" fill="#ffb59f"/><circle cx="392" cy="70" r="34" fill="#ffe45c"/><path d="M0 206q60-12 120 0t120 0 120 0 120 0v54H0z" fill="#5fae6b"/><path d="M0 226q60-12 120 0t120 0 120 0 120 0v34H0z" fill="#3d8a52"/><path d="M236 160h48l8 100h-64z" fill="#fff"/><path d="M264 160h20l8 100h-22z" fill="#d8d2e2"/><path d="M104 108L84 0h22l16 104zM104 132L78 260h22l24-124z" fill="#fff"/><path d="M130 80h250q20 0 20 20v44q0 22-22 22H130z" fill="#fff"/><path d="M130 146h270q0 20-22 20H130z" fill="#d8d2e2"/><path d="M130 86q-44 4-44 36t44 36z" fill="#f1655a"/><rect x="146" y="92" width="238" height="54" rx="6" fill="#43206b"/><rect x="146" y="114" width="70" height="12" fill="#d8d2e2"/><rect x="204" y="100" width="54" height="40" rx="5" fill="#2fc4bd"/><rect x="258" y="116" width="30" height="8" fill="#d8d2e2"/><rect x="286" y="102" width="62" height="38" rx="5" fill="#ffe45c"/><path d="M300 102v38M314 102v38M328 102v38" stroke="#24113d" stroke-width="4"/><rect x="358" y="98" width="18" height="42" rx="3" fill="#c77bff"/><circle cx="231" cy="120" r="25" fill="none" stroke="#ffe45c" stroke-width="6"/><path d="M249 138l22 24" stroke="#ffe45c" stroke-width="9" stroke-linecap="round"/></svg><h3>One of them: Nacelle Inspection</h3><p>This VR simulation takes wind industry trainees through a nacelle, the housing behind a turbine's rotor, step by step. I built the inspection steps and the tool interactions.</p>
+<ul class="tasks"><li>Operate the gearbox</li><li>Replace bolts</li><li>Check the electrical system</li></ul>
+<p>It helps the client train new hires faster, more efficiently and in larger numbers.</p><p class="meta">Godot, VR. Four scenarios, team of four</p></article></div>
+<p class="meta" style="margin-top:28px">Illustrations drawn for this page, not project screenshots. <a href="https://www.kanda.dk/platform/">See Kanda's training platform</a></p></div></section>
+
+<section class="band sun" id="apps"><div class="in"><h2>Two games of my own on Google Play</h2><div class="apps" id="list"></div>
+<p class="meta" style="margin-top:28px">Illustrations drawn for this page.</p>
+<div class="early"><h3>Earlier game projects</h3><p style="margin-top:10px">NowDays (game jam), GROW (a feeding game about a frog's metamorphosis), Tap Fish, Slime Dominator, Rogue Slime Domination and Happy Birthday Visual Novel.</p></div></div></section>
+
+<section class="band"><div class="in"><h2>From an internship in 2017 to VR engineering today</h2><div id="time"></div>
+<div class="row" style="border:0;padding-top:0"><span></span><div class="yrs"><span style="left:0">2017</span><span style="left:30%">2020</span><span style="left:60%">2023</span><span style="left:90%">2026</span></div></div>
+<p class="meta">Coral bars are current roles.</p></div></section>
+
+<section class="band sun"><div class="in"><h2>What I work with</h2><div class="two">
+<div><h3>Game engines and XR</h3><p>Unity, C#, Godot, Meta Quest, PCVR, Netcode, ECS, Multiplay, custom editor tools, performance optimisation</p></div>
+<div><h3>Also: mobile apps</h3><p>Flutter and Dart, including the <a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.userapp">Samurai Kurobushi</a> app on Google Play</p></div>
+<div><h3>Team and tools</h3><p>Code review, mentoring, technical planning, Git, AWS, SDK integration</p></div></div>
+<div class="early"><h3>Education</h3><p style="margin-top:10px">Bachelor's degree, Computer Games and Programming Skills, Politeknik Elektronika Negeri Surabaya</p></div>
+</div></section>
+</main>
+
+<footer class="band vr"><div style="max-width:1240px;margin:auto"><h2>Hiring for Unity, Godot, XR or simulation?</h2>
+<a class="btn" style="background:#ffe45c;color:#24113d;border-color:#ffe45c;display:inline-block" href="https://www.linkedin.com/in/rizalanshori/">linkedin.com/in/rizalanshori</a><p style="margin-top:24px"><a href="../flutter/">See my Flutter portfolio</a></p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),P=a=>a.map(p=>p.join()).join(' ');
+const H=52;
+// Prism from a front-facing outline: base points run left to right along the front, then back.
+const prism=(front,back,cols,top)=>{
+  const up=p=>[p[0],p[1]-H];let s='';
+  for(let i=0;i<front.length-1;i++)s+=`<polygon points="${P([front[i],front[i+1],up(front[i+1]),up(front[i])])}" fill="${cols[i]}"/>`;
+  return s+`<polygon points="${P([...front,...back].map(up))}" fill="${top}"/>`};
+const K={
+ cube:{name:'cube',foot:`<polygon class="foot" points="-40,0 0,20 40,0 0,-20"/>`,body:prism([[-40,0],[0,20],[40,0]],[[0,-20]],['#127f83','#1fa3a8'],'#5fe0d8'),sock:[300,190],home:[70,432]},
+ cyl:{name:'cylinder',foot:`<ellipse class="foot" rx="36" ry="18"/>`,body:`<path d="M-36 0V-52H36V0A36 18 0 0 1-36 0" fill="#d94a40"/><path d="M4 18A36 18 0 0 0 36 0V-52H4Z" fill="#f1655a"/><ellipse cy="-52" rx="36" ry="18" fill="#ff9d8f"/>`,sock:[178,250],home:[172,502]},
+ hex:{name:'hexagon',foot:`<polygon class="foot" points="-40,0 -20,17 20,17 40,0 20,-17 -20,-17"/>`,body:prism([[-40,0],[-20,17],[20,17],[40,0]],[[20,-17],[-20,-17]],['#b9b2c6','#d8d2e2','#efebf5'],'#ffffff'),sock:[300,312],home:[505,452]}};
+const svg=$('scene');let early=true,held=null;
+svg.innerHTML=`<ellipse cx="300" cy="420" rx="285" ry="105" fill="#24113d" opacity=".13"/>
+<polygon points="60,250 300,370 300,460 60,340" fill="#43206b"/><polygon points="300,370 540,250 540,340 300,460" fill="#6b3599"/>
+<polygon points="60,250 300,130 540,250 300,370" fill="#c77bff"/><polygon points="60,250 300,370 540,250 540,257 300,377 60,257" fill="#e3b8ff"/>
+`+
+Object.entries(K).map(([k,o])=>`<g transform="translate(${o.sock})" fill="#3b1a5e" stroke="#8b3fc7" stroke-width="4">${o.foot}</g>`).join('')+
+Object.entries(K).map(([k,o])=>`<g id="g-${k}" transform="translate(${o.sock})" opacity="0" pointer-events="none">${o.body}<g fill="none" stroke="#ffe45c" stroke-width="5">${o.foot}</g></g>`).join('')+
+`<g id="parts">${Object.entries(K).map(([k,o])=>`<g class="part" id="p-${k}" data-k="${k}" tabindex="0" role="button" aria-label="Place the ${o.name}"><g fill="#24113d" stroke="transparent">${o.foot}</g>${o.body}</g>`).join('')}</g>`;
+const say=t=>$('say').textContent=t,dist=o=>Math.hypot(o.x-o.sock[0],o.y-o.sock[1]);
+const put=(k,x,y)=>{const o=K[k];o.x=x;o.y=y;$('p-'+k).setAttribute('transform',`translate(${x},${y})`)};
+const ghost=(k,v)=>$('g-'+k).setAttribute('opacity',v?.62:0);
+const sort=()=>Object.keys(K).sort((a,b)=>K[a].y-K[b].y).forEach(k=>$('parts').append($('p-'+k)));
+const settle=k=>{const o=K[k];put(k,...o.sock);o.done=true;
+  const n=Object.values(K).filter(q=>q.done).length;say(n==3?'All three placed. Reset and try the other preview mode to feel the difference.':`The ${o.name} is in place. ${3-n} to go.`)};
+const reset=()=>{for(const k in K){K[k].done=false;ghost(k,false);put(k,...K[k].home)}sort()};
+const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.part');if(!g||held)return;const k=g.dataset.k,o=K[k],p=at(e);
+  held={k,id:e.pointerId,dx:o.x-p.x,dy:o.y-p.y};o.done=false;svg.setPointerCapture(e.pointerId);ghost(k,early||dist(o)<42);
+  say(early?`The ${o.name} fits the lit socket. Let go near it.`:'No hint until you are almost on top of the right socket.')});
+svg.addEventListener('pointermove',e=>{if(!held||e.pointerId!=held.id)return;const p=at(e),k=held.k;
+  put(k,Math.max(40,Math.min(560,p.x+held.dx)),Math.max(75,Math.min(510,p.y+held.dy)));ghost(k,early||dist(K[k])<42)});
+const drop=e=>{if(!held||e.pointerId!=held.id)return;const k=held.k;held=null;ghost(k,false);
+  if(dist(K[k])<(early?95:42))settle(k);else say(`Not in a socket yet. Pick the ${K[k].name} up again.`);sort()};
+svg.addEventListener('pointerup',drop);svg.addEventListener('pointercancel',drop);
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.part');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();settle(g.dataset.k)}});
+const mode=v=>{early=v;$('on').setAttribute('aria-pressed',v);$('off').setAttribute('aria-pressed',!v);reset();say(v?'Drag a part. Its socket lights up the moment you pick it up.':'Drag a part. Now the hint waits until you are very close.')};
+$('on').onclick=()=>mode(true);$('off').onclick=()=>mode(false);$('reset').onclick=()=>mode(early);
+reset();
+
+const S=s=>`<svg viewBox="0 0 480 260" aria-hidden="true">${s}</svg>`,play='https://play.google.com/store/apps/details?id=';
+const apps=[
+{n:'Shooty Slime',u:'com.Pixelesthe.ShootySlime',m:'My own game, under Pixelesthe',d:'One-tap shooter. Hit targets in quest mode or survive in endless mode.',
+ a:`<rect width="480" height="260" fill="#1fb0f5"/><g fill="#fff">${[0,45,90,135,180,225,270,315].map(r=>`<rect x="233" y="22" width="14" height="30" rx="3" transform="rotate(${r} 240 130)"/>`).join('')}</g><path d="M196 178L238 88l42 38z" fill="#8edcff"/><circle cx="262" cy="104" r="31" fill="#fff"/>`},
+{n:'Slime Turn',u:'com.Pixelesthe.slime_turn',m:'My own game, under Pixelesthe',d:'Tap at the right moment to turn and keep the slime on the platform as it speeds up.',
+ a:`<rect width="480" height="260" fill="#ffe45c"/><path d="M130 80l110 62v118H130z" fill="#24113d"/><path d="M240 142l120-68v186H240z" fill="#6b3599"/><path d="M130 80l28-16 82 46 92-52 28 16-120 68z" fill="#c77bff"/><path d="M130 80l14 8V48l-14-8z" fill="#127f83"/><path d="M144 88l14-8V40l-14 8z" fill="#1fa3a8"/><path d="M130 40l14-8 14 8-14 8z" fill="#5fe0d8"/><path d="M286 78q0-24 20-24t20 24q-20 12-40 0" fill="#f1655a"/><circle cx="300" cy="69" r="3.5" fill="#24113d"/><circle cx="313" cy="69" r="3.5" fill="#24113d"/>`}];
+$('list').innerHTML=apps.map(a=>`<article>${S(a.a)}<h3>${a.n}</h3><p>${a.d}</p><p class="meta">${a.m}</p><a href="${play+a.u}">View ${a.n} on Google Play</a></article>`).join('');
+
+// Months counted from January 2017; the scale ends with December 2026.
+const jobs=[['Kanda','Software Engineer, Oct 2023 to now',81,120,1],['Samurai Paint Indonesia','Mobile Developer, Jan 2024 to now',84,120,1],['Pixelesthe','Game Developer, Oct 2017 to now',9,120,1],['Skyfy Studio','Mobile Developer, Apr to Dec 2023',75,84],['IBF Net Group','Unity Developer, Oct 2022 to Nov 2023',69,83],['ICANDO','Game Engineer, then Senior, Aug 2019 to Oct 2022',31,70],['PT. Nusantara Baskara Jaya','Mobile Developer, Aug 2020 to Aug 2021',43,56],['TwisCode','Mobile Developer, Jan to Aug 2018',12,20],['Touchten Games','Programmer Intern, Feb to Dec 2017',1,12]];
+$('time').innerHTML=jobs.map(([n,r,a,b,c])=>`<div class="row"><div><b>${n}</b><span class="meta">${r}</span></div><div class="track"><i class="${c?'now':''}" style="left:${a/1.2}%;width:${(b-a)/1.2}%"></i></div></div>`).join('');
+}
+</script></body></html>

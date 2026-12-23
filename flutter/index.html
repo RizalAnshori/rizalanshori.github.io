@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rizal Al Anshori Flutter portfolio</title>
+<meta name="description" content="Mobile app portfolio of Mochammad Rizal Al Anshori, a Flutter and Dart developer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pop:light-dark(#ff8370,#3a1420);--ink:light-dark(#2b0f1a,#ffe9e2);--bg:light-dark(#ffffff,#1d0a12);--soft:light-dark(#6b4a55,#d9b8bd);--line:light-dark(#ead6d8,#573039);--bar:light-dark(#0f7d80,#2fc4bd);--btn:light-dark(#2b0f1a,#ff8370);--btnt:light-dark(#ffffff,#2b0f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin-bottom:28px;text-wrap:balance}
+h3{font-weight:700;font-size:21px;line-height:1.2}
+p{max-width:65ch}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #0f7d80;outline-offset:3px}
+.pop{background:var(--pop)}
+.hero{padding-block:clamp(28px,3.5vw,52px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 48px;align-items:center}
+.hero p{margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{font-weight:500;font-size:16px;min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--btn);background:var(--btn);color:var(--btnt);text-decoration:none}
+.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.demo{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:center}
+.phone{background:#2b0f1a;border-radius:40px;padding:11px;box-shadow:0 0 0 2px #6b3a48,14px 18px 0 #0000002e;color:#2b0f1a}
+.scr{background:#fff8f4;border-radius:30px;overflow:hidden;height:500px;display:flex;flex-direction:column;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 10px;font-weight:700;font-size:18px}
+.bar span{background:#0f7d80;color:#fff;border-radius:20px;min-width:30px;padding:2px 9px;text-align:center;font-size:15px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 14px}
+.item b{font-weight:500;font-size:15px;line-height:1.2}
+.can{width:30px;height:54px;border-radius:5px 5px 4px 4px;border-top:9px solid #cfc3c6;position:relative;margin:6px auto 0}
+.can::before{content:"";position:absolute;top:-16px;left:9px;width:12px;height:8px;border-radius:2px;background:#2b0f1a}
+.can::after{content:"";position:absolute;inset:16px 0 auto;height:14px;background:#ffffffd9}
+.qty{display:flex;align-items:center;font-weight:700;font-size:15px}
+.qty output{width:20px;text-align:center}
+.phone button{font:500 16px Rubik,system-ui,sans-serif;border:0;cursor:pointer;background:none;color:inherit}
+.qty button{width:44px;height:44px;font-size:22px;color:#0f7d80}
+.phone button:disabled{opacity:.35;cursor:default}
+.phone .go{margin:auto 14px 14px;min-height:50px;border-radius:14px;background:#2b0f1a;color:#fff}
+.phone .go:disabled{opacity:.45}
+.sheet{position:absolute;inset:0;background:#0f7d80;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;text-align:center;font-size:16px}
+.sheet[hidden]{display:none}.sheet strong{font-size:25px;line-height:1.15}.sheet.bad{background:#a52a2f}
+.sheet button{background:#fff;color:#2b0f1a;border-radius:14px;min-height:48px;margin-top:8px}
+.log h3{font-size:18px}
+.log ol{list-style:none;margin:10px 0 0;padding:0;font-size:15px;min-height:196px}
+.log li{padding:9px 0;border-top:1px solid var(--ink);line-height:1.35}
+.log li b{display:block;font-weight:700}
+.log label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;font-size:16px;cursor:pointer}
+.log input{width:22px;height:22px;accent-color:#0f7d80;flex:none}
+.log p{font-size:14px;margin-top:6px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.apps svg{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:16px}
+.apps p{margin:8px 0}
+.num{font-weight:800;font-size:30px;line-height:1.1;margin-top:14px!important}
+.meta{color:var(--soft);font-size:15px}
+.teal{background:#0b5a5d;color:#fff}
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.do div{border-top:2px solid #4fa3a4;padding-top:16px}
+.do p{margin-top:8px;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row b{display:block;font-weight:700}
+.track{height:28px;position:relative}
+.track i{position:absolute;inset-block:0;border-radius:6px;background:var(--bar)}.track i.now{background:#f1655a}
+.yrs{position:relative;height:22px;font-size:14px;color:var(--soft)}.yrs span{position:absolute}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px}
+.two p{margin-top:10px}
+@media(max-width:1150px){.hero .in{grid-template-columns:minmax(0,1fr)}.demo{gap:24px 48px}}
+@media(max-width:860px){.do,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.apps,.row,.demo{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,300px);margin:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="band pop hero"><div class="in">
+<div>
+<h1>Mochammad Rizal Al Anshori builds mobile apps with Flutter</h1>
+<p>Mobile developer working in Flutter and Dart, with client apps since 2020 and two currently on Google Play. Based in East Java, Indonesia, and open to remote roles and relocation.</p>
+<div class="acts"><a class="btn" href="https://www.linkedin.com/in/rizalanshori/">Contact on LinkedIn</a><a class="btn ghost" href="#apps">See published apps</a></div>
+</div>
+<div class="demo">
+<div class="phone"><div class="scr">
+<div class="bar">Paint order<span id="cnt" aria-label="Cans in order">0</span></div>
+<div id="items"></div>
+<button class="go" id="send">Place order</button>
+<div class="sheet" id="sheet" role="status" hidden></div>
+</div></div>
+<div class="log"><h3>What the app state does</h3><ol id="log" aria-live="polite"></ol>
+<label for="net"><input type="checkbox" id="net">Server is down</label>
+<p>A web demo made for this page with invented products. It is not a client's app.</p></div>
+</div>
+</div></header>
+
+<main>
+<section class="band" id="apps"><div class="in"><h2>Two Flutter apps live on Google Play</h2><div class="apps">
+<article><svg viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#f1655a"/><circle cx="330" cy="95" r="70" fill="#ffe45c"/><circle cx="405" cy="140" r="38" fill="#ffe45c"/><circle cx="265" cy="55" r="22" fill="#ffe45c"/><path d="M325 150v62M352 158v36" stroke="#ffe45c" stroke-width="12" stroke-linecap="round"/><rect x="110" y="100" width="92" height="190" rx="10" fill="#24113d"/><rect x="172" y="100" width="30" height="190" fill="#43206b"/><rect x="110" y="140" width="92" height="66" fill="#fff"/><path d="M110 206l92-66v66z" fill="#2fc4bd"/><path d="M118 100q0-26 38-26t38 26z" fill="#d8d2e2"/><rect x="138" y="48" width="36" height="28" rx="5" fill="#fff"/><circle cx="168" cy="60" r="4" fill="#24113d"/></svg><h3>Samurai Kurobushi</h3><p>A consumer app for a spray paint brand, bringing its news, promotions, events and community together.</p><p class="num">5K+ downloads, rated 4.4</p><p><a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.userapp">View Samurai Kurobushi on Google Play</a></p></article>
+<article><svg viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#2fc4bd"/><ellipse cx="240" cy="222" rx="170" ry="24" fill="#127f83"/><path d="M110 120l130 50v66l-130-50z" fill="#b8743c"/><path d="M370 120l-130 50v66l130-50z" fill="#dc9a5b"/><path d="M110 120l130-46 130 46-130 50z" fill="#6e401d"/><g fill="#24113d"><rect x="168" y="50" width="38" height="92" rx="5"/><rect x="222" y="34" width="38" height="122" rx="5"/><rect x="276" y="50" width="38" height="92" rx="5"/></g><rect x="168" y="74" width="38" height="28" fill="#f1655a"/><rect x="222" y="62" width="38" height="28" fill="#ffe45c"/><rect x="276" y="74" width="38" height="28" fill="#c77bff"/><path d="M110 120l130 50v66l-130-50z" fill="#b8743c"/><path d="M370 120l-130 50v66l130-50z" fill="#dc9a5b"/></svg><h3>Samurai Partner</h3><p>A business app where the brand's agents and partner stores order products.</p><p class="num">100+ downloads</p><p><a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.partnerapp">View Samurai Partner on Google Play</a></p></article>
+</div><p class="meta" style="margin-top:28px">Illustrations drawn for this page, not app screenshots. Store figures as of December 2026.</p></div></section>
+
+<section class="band teal"><div class="in"><h2>Primary Flutter developer on both apps</h2><div class="do">
+<div><h3>Features and UI</h3><p>I turn product requirements and designs into working screens for the consumer and business apps.</p></div>
+<div><h3>State with BLoC and Cubit</h3><p>I keep application state separate from the interface, so each screen responds to a clear state.</p></div>
+<div><h3>APIs and sign-in</h3><p>I integrate REST APIs and authentication workflows.</p></div>
+<div><h3>Widget tests</h3><p>I write widget tests and maintain the reliability of the apps.</p></div>
+<div><h3>Teamwork</h3><p>I work with product, design and engineering throughout development.</p></div>
+<div><h3>Upkeep</h3><p>I have maintained and improved existing Flutter code as well as building new features.</p></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2>Mobile work since 2018</h2><div id="time"></div>
+<div class="row" style="border:0;padding-top:0"><span></span><div class="yrs"><span style="left:0">2018</span><span style="left:33.33%">2021</span><span style="left:66.67%">2024</span></div></div>
+<p class="meta">Coral marks the current role. Alongside this I have worked in Unity since 2019, now building VR training at Kanda in Denmark.</p></div></section>
+
+<section class="band pop"><div class="in"><h2>What I work with</h2><div class="two">
+<div><h3>Mobile</h3><p>Flutter, Dart, BLoC/Cubit, REST APIs, authentication, widget tests, Flutter Flame</p></div>
+<div><h3>Team and tools</h3><p>Git, AWS, code review, mentoring, technical planning</p></div>
+<div><h3>Education</h3><p>Bachelor's degree, Computer Games and Programming Skills, Politeknik Elektronika Negeri Surabaya</p></div>
+</div></div></section>
+</main>
+
+<footer class="band teal"><div class="in"><h2>Need a Flutter developer?</h2>
+<a class="btn" style="background:#fff;color:#2b0f1a;border-color:#fff;display:inline-block" href="https://www.linkedin.com/in/rizalanshori/">linkedin.com/in/rizalanshori</a><p style="margin-top:24px"><a href="../vr/">See my VR and games portfolio</a></p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const goods=[['Signal coral','#f1655a'],['Sun yellow','#f5c926'],['Harbour teal','#2fc4bd'],['Night violet','#6b3599']];
+let q=[0,2,0,1],state='Editing',log=[],timer;
+const sum=()=>q.reduce((a,b)=>a+b),cans=n=>n+(n==1?' can':' cans');
+$('items').innerHTML=goods.map(([n,c],i)=>`<div class="item"><div class="can" style="background:${c}"></div><b>${n}</b><div class="qty"><button id="m${i}" data-i="${i}" data-d="-1" aria-label="Remove one ${n}">−</button><output id="q${i}"></output><button id="a${i}" data-i="${i}" data-d="1" aria-label="Add one ${n}">+</button></div></div>`).join('');
+const draw=()=>{
+  q.forEach((v,i)=>{$('q'+i).textContent=v;$('m'+i).disabled=!v;$('a'+i).disabled=v>8});
+  $('cnt').textContent=sum();$('send').disabled=!sum()||state!='Editing';
+  const s=$('sheet');s.hidden=state=='Editing';s.className='sheet'+(state=='Failed'?' bad':'');
+  s.innerHTML=state=='Sending'?'<strong>Sending order…</strong>':state=='Placed'?`<strong>Order placed</strong>${cans(sum())} on the way<button id="again">New order</button>`:state=='Failed'?`<strong>Could not reach the server</strong>Your ${cans(sum())} are still saved.<button id="retry">Try again</button><button id="back">Edit order</button>`:'';
+  $('log').innerHTML=log.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')};
+const emit=(s,event,note)=>{state=s;log=[[event,note],...log].slice(0,3);draw()};
+const send=()=>{emit('Sending','Order submitted','State: sending. Buttons are locked.');clearTimeout(timer);
+  timer=setTimeout(()=>{$('net').checked?emit('Failed','Request failed','State: failed. The order is kept.'):emit('Placed','Server confirmed',`State: placed, ${cans(sum())}.`);$('sheet').querySelector('button').focus({preventScroll:true})},900)};
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b||state!='Editing')return;const i=+b.dataset.i,d=+b.dataset.d;q[i]+=d;emit('Editing',`${goods[i][0]} ${d>0?'added':'removed'}`,`State: editing, ${cans(sum())}.`)};
+$('send').onclick=send;
+$('sheet').onclick=e=>{if(e.target.id=='retry')send();if(e.target.id=='back')emit('Editing','Back to editing',`State: editing, ${cans(sum())}.`);if(e.target.id=='again'){q=[0,0,0,0];emit('Editing','New order started','State: editing, 0 cans.')}};
+emit('Editing','Order opened',`State: editing, ${cans(sum())}. Change it or place it.`);
+
+// Months counted from January 2018; the scale ends with December 2026.
+const jobs=[['Samurai Paint Indonesia','Flutter, freelance, Jan 2024 to now',72,108,1],['Skyfy Studio','Flutter, freelance, Apr to Dec 2023',63,72],['PT. Nusantara Baskara Jaya','Flutter, freelance, Aug 2020 to Aug 2021',31,44],['TwisCode','Mobile developer, Jan to Aug 2018',0,8]];
+$('time').innerHTML=jobs.map(([n,r,a,b,c])=>`<div class="row"><div><b>${n}</b><span class="meta">${r}</span></div><div class="track"><i class="${c?'now':''}" style="left:${a/1.08}%;width:${(b-a)/1.08}%"></i></div></div>`).join('');
+}
+</script></body></html>
