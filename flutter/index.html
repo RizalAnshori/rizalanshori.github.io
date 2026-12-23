@@ -73,13 +73,21 @@ a{color:inherit;text-underline-offset:4px}
 @media(max-width:860px){.do,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.apps,.row,.demo{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,300px);margin:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.band .contact{list-style:none;margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:16px 48px}.contact li{font-size:15px}.contact a{display:block;font-size:18px;font-weight:500;padding:6px 0;overflow-wrap:anywhere}
+.po{display:none}
+@page{size:A4;margin:0}
+@media print{:root{color-scheme:light!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:14px}.np,.acts,.ctl,#say{display:none!important}.po{display:block}
+.band{padding:25px 44px}.band .contact{gap:8px 40px}.contact a{font-size:15px;white-space:nowrap}.contact li,.meta{font-size:12.5px!important}.tasks{margin:8px 0}.tasks li{padding:4px 0}.early{margin-top:18px;padding-top:14px}.vr .in{gap:28px 48px}h1{font-size:36px}h2{font-size:27px;margin-bottom:18px;break-after:avoid}h3{font-size:17px}.big{font-size:46px}.num{font-size:22px}
+article,li,.row,.two>div,.do>div,.early,.contact,footer{break-inside:avoid}.apps p,.vr li p,.do p{font-size:13.5px}
+.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.apps svg{border-radius:12px;margin-bottom:10px;height:140px}.two,.do,.vr ul{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px 28px}.row{grid-template-columns:minmax(0,17em) minmax(0,1fr)!important;padding:4px 0}.track{height:18px}.hero .in{grid-template-columns:minmax(0,1fr) 270px!important}.demo{grid-template-columns:minmax(0,1fr)}.log{display:none}.scr{height:440px}}
 </style></head><body>
 
 <header class="band pop hero"><div class="in">
 <div>
 <h1>Mochammad Rizal Al Anshori builds mobile apps with Flutter</h1>
 <p>Mobile developer working in Flutter and Dart, with client apps since 2020 and two currently on Google Play. Based in East Java, Indonesia, and open to remote roles and relocation.</p>
-<div class="acts"><a class="btn" href="https://www.linkedin.com/in/rizalanshori/">Contact on LinkedIn</a><a class="btn ghost" href="#apps">See published apps</a></div>
+<p class="po">Online version with a playable demo: <a href="https://rizalanshori.github.io/flutter/">rizalanshori.github.io/flutter</a></p>
+<div class="acts"><a class="btn" href="#contact">Contact me</a><a class="btn ghost" href="#apps">See published apps</a><a class="btn ghost" href="Rizal-Al-Anshori-Flutter-Portfolio.pdf" download>Download as PDF</a></div>
 </div>
 <div class="demo">
 <div class="phone"><div class="scr">
@@ -96,8 +104,8 @@ a{color:inherit;text-underline-offset:4px}
 
 <main>
 <section class="band" id="apps"><div class="in"><h2>Two Flutter apps live on Google Play</h2><div class="apps">
-<article><svg viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#f1655a"/><circle cx="330" cy="95" r="70" fill="#ffe45c"/><circle cx="405" cy="140" r="38" fill="#ffe45c"/><circle cx="265" cy="55" r="22" fill="#ffe45c"/><path d="M325 150v62M352 158v36" stroke="#ffe45c" stroke-width="12" stroke-linecap="round"/><rect x="110" y="100" width="92" height="190" rx="10" fill="#24113d"/><rect x="172" y="100" width="30" height="190" fill="#43206b"/><rect x="110" y="140" width="92" height="66" fill="#fff"/><path d="M110 206l92-66v66z" fill="#2fc4bd"/><path d="M118 100q0-26 38-26t38 26z" fill="#d8d2e2"/><rect x="138" y="48" width="36" height="28" rx="5" fill="#fff"/><circle cx="168" cy="60" r="4" fill="#24113d"/></svg><h3>Samurai Kurobushi</h3><p>A consumer app for a spray paint brand, bringing its news, promotions, events and community together.</p><p class="num">5K+ downloads, rated 4.4</p><p><a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.userapp">View Samurai Kurobushi on Google Play</a></p></article>
-<article><svg viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#2fc4bd"/><ellipse cx="240" cy="222" rx="170" ry="24" fill="#127f83"/><path d="M110 120l130 50v66l-130-50z" fill="#b8743c"/><path d="M370 120l-130 50v66l130-50z" fill="#dc9a5b"/><path d="M110 120l130-46 130 46-130 50z" fill="#6e401d"/><g fill="#24113d"><rect x="168" y="50" width="38" height="92" rx="5"/><rect x="222" y="34" width="38" height="122" rx="5"/><rect x="276" y="50" width="38" height="92" rx="5"/></g><rect x="168" y="74" width="38" height="28" fill="#f1655a"/><rect x="222" y="62" width="38" height="28" fill="#ffe45c"/><rect x="276" y="74" width="38" height="28" fill="#c77bff"/><path d="M110 120l130 50v66l-130-50z" fill="#b8743c"/><path d="M370 120l-130 50v66l130-50z" fill="#dc9a5b"/></svg><h3>Samurai Partner</h3><p>A business app where the brand's agents and partner stores order products.</p><p class="num">100+ downloads</p><p><a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.partnerapp">View Samurai Partner on Google Play</a></p></article>
+<article><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#f1655a"/><circle cx="330" cy="95" r="70" fill="#ffe45c"/><circle cx="405" cy="140" r="38" fill="#ffe45c"/><circle cx="265" cy="55" r="22" fill="#ffe45c"/><path d="M325 150v62M352 158v36" stroke="#ffe45c" stroke-width="12" stroke-linecap="round"/><rect x="110" y="100" width="92" height="190" rx="10" fill="#24113d"/><rect x="172" y="100" width="30" height="190" fill="#43206b"/><rect x="110" y="140" width="92" height="66" fill="#fff"/><path d="M110 206l92-66v66z" fill="#2fc4bd"/><path d="M118 100q0-26 38-26t38 26z" fill="#d8d2e2"/><rect x="138" y="48" width="36" height="28" rx="5" fill="#fff"/><circle cx="168" cy="60" r="4" fill="#24113d"/></svg><h3>Samurai Kurobushi</h3><p>A consumer app for a spray paint brand, bringing its news, promotions, events and community together.</p><p class="num">5K+ downloads, rated 4.4</p><p><a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.userapp">View Samurai Kurobushi on Google Play</a></p></article>
+<article><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#2fc4bd"/><ellipse cx="240" cy="222" rx="170" ry="24" fill="#127f83"/><path d="M110 120l130 50v66l-130-50z" fill="#b8743c"/><path d="M370 120l-130 50v66l130-50z" fill="#dc9a5b"/><path d="M110 120l130-46 130 46-130 50z" fill="#6e401d"/><g fill="#24113d"><rect x="168" y="50" width="38" height="92" rx="5"/><rect x="222" y="34" width="38" height="122" rx="5"/><rect x="276" y="50" width="38" height="92" rx="5"/></g><rect x="168" y="74" width="38" height="28" fill="#f1655a"/><rect x="222" y="62" width="38" height="28" fill="#ffe45c"/><rect x="276" y="74" width="38" height="28" fill="#c77bff"/><path d="M110 120l130 50v66l-130-50z" fill="#b8743c"/><path d="M370 120l-130 50v66l130-50z" fill="#dc9a5b"/></svg><h3>Samurai Partner</h3><p>A business app where the brand's agents and partner stores order products.</p><p class="num">100+ downloads</p><p><a href="https://play.google.com/store/apps/details?id=id.co.samuraikurobushi.partnerapp">View Samurai Partner on Google Play</a></p></article>
 </div><p class="meta" style="margin-top:28px">Illustrations drawn for this page, not app screenshots. Store figures as of December 2026.</p></div></section>
 
 <section class="band teal"><div class="in"><h2>Primary Flutter developer on both apps</h2><div class="do">
@@ -120,8 +128,10 @@ a{color:inherit;text-underline-offset:4px}
 </div></div></section>
 </main>
 
-<footer class="band teal"><div class="in"><h2>Need a Flutter developer?</h2>
-<a class="btn" style="background:#fff;color:#2b0f1a;border-color:#fff;display:inline-block" href="https://www.linkedin.com/in/rizalanshori/">linkedin.com/in/rizalanshori</a><p style="margin-top:24px"><a href="../vr/">See my VR and games portfolio</a></p></div></footer>
+<footer id="contact" class="band teal"><div class="in"><h2>Need a Flutter developer?</h2>
+<ul class="contact"><li>Email<a href="mailto:mrizalalanshori@gmail.com">mrizalalanshori@gmail.com</a></li><li>WhatsApp<a href="https://wa.me/6282234915974">+62 822 3491 5974</a></li><li>LinkedIn<a href="https://www.linkedin.com/in/rizalanshori/">linkedin.com/in/rizalanshori</a></li></ul>
+<div class="acts"><a class="btn" style="background:#ffffff;color:#24113d;border-color:#ffffff" href="Rizal-Al-Anshori-Flutter-Portfolio.pdf" download>Download as PDF</a></div>
+<p class="np" style="margin-top:20px"><a href="../vr/">See my VR and games portfolio</a></p></div></footer>
 
 <script>
 {
